@@ -112,7 +112,7 @@ describe('Suspense', () => {
 
       test('Can make change to lazy loaded components', async () => {
         const button = await page.$('.toggle');
-        let text1 = await page.$('.test-1');
+        let text1 = await page.waitForSelector('.test-1');
         await expectByPolling(() => getText(text1), 'Test 1');
 
         await updateFile('src/test1.jsx', content =>
@@ -123,13 +123,13 @@ describe('Suspense', () => {
         await button.click();
         await timeout(TIMEOUT);
 
-        const text2 = await page.$('.test-2');
+        const text2 = await page.waitForSelector('.test-2');
         await expectByPolling(() => getText(text2), 'Test 2');
 
         await button.click();
         await timeout(TIMEOUT);
 
-        text1 = await page.$('.test-1');
+        text1 = await page.waitForSelector('.test-1');
         await expectByPolling(() => getText(text1), 'Test 1!!!');
 
         await updateFile('src/test1.jsx', content =>
